@@ -11,6 +11,8 @@
         "aarch64-darwin"
       ];
 
+      transposition.lib = { adHoc = true; };
+
       perSystem =
         {
           pkgs,
@@ -40,6 +42,10 @@
             };
           };
 
+          lib = {
+            florestaBuild = import ./lib/floresta-build.nix { inherit pkgs; };
+          };
+
           packages =
             let
               florestaBuild = import ./lib/floresta-build.nix { inherit pkgs; };
@@ -62,13 +68,6 @@
             ];
           };
         };
-
-      flake = {
-        # Without defined pkgs
-        lib = {
-          florestaBuild = import ./lib/floresta-build.nix;
-        };
-      };
     };
 
   inputs = {
