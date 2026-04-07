@@ -183,7 +183,7 @@ let
       inherit (pkgConfig) pname description cargoBuildFlags;
       inherit (cfg) src doCheck;
 
-      buildFeatures = cfg.features ++ (cfg.extraFeatures or [ ]);
+      buildFeatures = cfg.features ++ (pkgConfig.extraFeatures or [ ]);
 
       nativeBuildInputs = [
         pkgs.openssl
