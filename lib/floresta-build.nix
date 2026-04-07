@@ -65,7 +65,7 @@ let
         '';
         example = [
           "zmq-server"
-          "metricss"
+          "metrics"
           "tokio-console"
           "experimental"
           "json-rpc"
@@ -139,6 +139,7 @@ let
       ];
       description = "Floresta Node";
       cargoTomlPath = "bin/florestad/Cargo.toml";
+      extraFeatures = [ "metrics" ];
     };
 
     floresta-cli = {
